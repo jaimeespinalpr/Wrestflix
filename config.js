@@ -1,2 +1,2 @@
-// Set this to the public HTTPS URL of your WrestFlix NAS API after installation.
-window.WRESTFLIX_API = '';
+// Planned protected NAS endpoint; becomes live once install-existing.sh succeeds.
+window.WRESTFLIX_API = 'https://ugreen-videos.tailc493dc.ts.net:8443';
