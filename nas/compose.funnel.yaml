@@ -1,0 +1,21 @@
+# Standalone deployment for a host already running Tailscale.
+services:
+  api:
+    image: node:22-alpine
+    user: "${NAS_UID:-1000}:${NAS_GID:-1000}"
+    working_dir: /app
+    command: ["node", "/app/server.mjs"]
+    environment:
+      VIDEO_DIR: /videos
+      FRONTEND_ORIGIN: https://jaimeespinalpr.github.io
+      ACCESS_CODE: ${ACCESS_CODE:?Set a strong access code in .env}
+      SIGNING_SECRET: ${SIGNING_SECRET:?Set a separate signing secret in .env}
+    volumes:
+      - ./server.mjs:/app/server.mjs:ro
+      - ${VIDEO_FOLDER:?Set the approved video folder in .env}:/videos:ro
+    ports:
+      - "127.0.0.1:${WRESTFLIX_LOCAL_PORT:-8096}:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
