@@ -1,17 +1,20 @@
 services:
   api:
-    image: node:22-alpine
+    build: .
+    image: wrestflix-api:latest
     user: "${NAS_UID:-1000}:${NAS_GID:-1000}"
     working_dir: /app
     command: ["node", "/app/server.mjs"]
     environment:
       VIDEO_DIR: /videos
+      THUMBNAIL_DIR: /thumbnails
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-https://jaimeespinalpr.github.io}
       ACCESS_CODE: ${ACCESS_CODE:?Set ACCESS_CODE in .env}
       SIGNING_SECRET: ${SIGNING_SECRET:?Set SIGNING_SECRET in .env}
     volumes:
       - ./server.mjs:/app/server.mjs:ro
       - ${VIDEO_FOLDER:?Set VIDEO_FOLDER in .env}:/videos:ro
+      - thumbnails:/thumbnails
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
@@ -31,3 +34,4 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+  thumbnails:
