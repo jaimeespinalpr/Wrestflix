@@ -44,7 +44,7 @@ if [ ! -f "$envfile" ]; then
   } > "$envfile"
 fi
 chmod 600 "$envfile"
-docker compose --env-file "$envfile" -p wrestflix -f compose.funnel.yaml up -d
+docker compose --env-file "$envfile" -p wrestflix -f compose.funnel.yaml up -d --build
 i=0
 until curl -fsS http://127.0.0.1:8096/health >/dev/null; do
   i=$((i+1)); [ "$i" -lt 20 ] || die 'Local API did not start; inspect container logs locally.'
